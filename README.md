@@ -4,9 +4,15 @@
 
 Ten museum-grade native UI themes (**5 Dark + 5 Light**) for **Google Antigravity App (`v2.42.0+`)**, crafted from genuine public-domain **Vincent van Gogh** masterworks.
 
-![AGY Van Gogh Gallery — 10 Themes Showcase](docs/showcase.webp)
+**[Live Gallery Preview](https://polohu886.github.io/agy-vangogh-themes/)** · **[Download `v1.0.0` ZIP](https://github.com/polohu886/agy-vangogh-themes/releases/latest/download/agy-vangogh-themes-v1.0.0.zip)** · **[HD Demo MP4](https://github.com/polohu886/agy-vangogh-themes/releases/latest/download/agy-vangogh-themes-demo.mp4)** · **[GitHub Releases](https://github.com/polohu886/agy-vangogh-themes/releases)**
 
-**[Live Gallery Preview](https://polohu886.github.io/agy-vangogh-themes/)** · **[Download `v1.0.0` ZIP](https://github.com/polohu886/agy-vangogh-themes/releases/latest/download/agy-vangogh-themes-v1.0.0.zip)** · **[GitHub Releases](https://github.com/polohu886/agy-vangogh-themes/releases)**
+### Live Demo in Google Antigravity
+
+![Live Demo in Google Antigravity](docs/demo.webp)
+
+### All 10 Paintings
+
+![AGY Van Gogh Gallery — 10 Themes Showcase](docs/showcase.webp)
 
 ---
 

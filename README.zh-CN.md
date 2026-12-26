@@ -4,9 +4,15 @@
 
 专为 **Google Antigravity App（`v2.42.0+`）** 打造的 **10 套梵高博物馆名画原生主题**（**5 深色 + 5 浅色**）。
 
-![AGY Van Gogh Gallery — 10 套主题总览](docs/showcase.webp)
+**[在线交互预览站](https://polohu886.github.io/agy-vangogh-themes/)** · **[下载 `v1.0.0` 免 Git 安装包 (ZIP)](https://github.com/polohu886/agy-vangogh-themes/releases/latest/download/agy-vangogh-themes-v1.0.0.zip)** · **[高清演示视频 (MP4)](https://github.com/polohu886/agy-vangogh-themes/releases/latest/download/agy-vangogh-themes-demo.mp4)** · **[版本发布页](https://github.com/polohu886/agy-vangogh-themes/releases)**
 
-**[在线交互预览站](https://polohu886.github.io/agy-vangogh-themes/)** · **[下载 `v1.0.0` 免 Git 安装包 (ZIP)](https://github.com/polohu886/agy-vangogh-themes/releases/latest/download/agy-vangogh-themes-v1.0.0.zip)** · **[版本发布页](https://github.com/polohu886/agy-vangogh-themes/releases)**
+### 实机切换演示
+
+![Google Antigravity 实机切换演示](docs/demo.webp)
+
+### 10 套名画总览
+
+![AGY Van Gogh Gallery — 10 套主题总览](docs/showcase.webp)
 
 ---
 
