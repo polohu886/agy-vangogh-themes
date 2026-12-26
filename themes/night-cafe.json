@@ -1,0 +1,62 @@
+{
+  "id": "night-cafe",
+  "label": "夜间咖啡馆 · The Night Café",
+  "mode": "dark",
+  "seeds": {
+    "background": "#201517",
+    "foreground": "#F0EAE6",
+    "primary": "#EBB962",
+    "primaryForeground": "#1D1214",
+    "codeForeground": "#78CCA0",
+    "sidebar": "#191012",
+    "card": "#2A1C1F",
+    "homeGlow": "#EBB96228",
+    "border": "#CCA9A424",
+    "cardBorder": "#EBB96234",
+    "link": "#78CCA0",
+    "success": "#78CCA0",
+    "warning": "#EBB962",
+    "error": "#F08A82",
+    "sidebarStrong": "#120B0D",
+    "cardStrong": "#352327",
+    "borderStrong": "#CCA9A43E",
+    "cardBorderStrong": "#EBB96254"
+  },
+  "syntax": {
+    "comment": "#A68F8E",
+    "punctuation": "#BEA9A6",
+    "property": "#78CCA0",
+    "deleted": "#F08A82",
+    "inserted": "#78CCA0",
+    "tag": "#EBB962",
+    "constant": "#D4B4E8",
+    "number": "#F0A47A",
+    "string": "#A4D1A6",
+    "attrName": "#EBB962",
+    "builtin": "#8EC0E8",
+    "operator": "#BEA9A6",
+    "variable": "#F0EAE6",
+    "attrValue": "#A4D1A6",
+    "keyword": "#E2857C",
+    "function": "#EBB962",
+    "className": "#78CCA0",
+    "regex": "#F0A47A"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/night-cafe-home.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/night-cafe-chat.webp",
+      "rendering": "auto",
+      "opacity": 0.72
+    },
+    "chatColumn": {
+      "src": "assets/night-cafe-column.svg",
+      "rendering": "auto",
+      "opacity": 0.94
+    }
+  }
+}

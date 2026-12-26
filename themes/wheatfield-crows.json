@@ -1,0 +1,62 @@
+{
+  "id": "wheatfield-crows",
+  "label": "麦田群鸦 · Wheatfield with Crows",
+  "mode": "dark",
+  "seeds": {
+    "background": "#151B28",
+    "foreground": "#ECEEEB",
+    "primary": "#E5B654",
+    "primaryForeground": "#141820",
+    "codeForeground": "#8FB8F0",
+    "sidebar": "#111622",
+    "card": "#1C2436",
+    "homeGlow": "#E5B65424",
+    "border": "#A2B5D122",
+    "cardBorder": "#E5B65432",
+    "link": "#8FB8F0",
+    "success": "#7FC89E",
+    "warning": "#ECC062",
+    "error": "#EC8880",
+    "sidebarStrong": "#0C101A",
+    "cardStrong": "#242E44",
+    "borderStrong": "#A2B5D13C",
+    "cardBorderStrong": "#E5B65450"
+  },
+  "syntax": {
+    "comment": "#8E9DB5",
+    "punctuation": "#A8B5C9",
+    "property": "#8FB8F0",
+    "deleted": "#EC8880",
+    "inserted": "#7FC89E",
+    "tag": "#E5B654",
+    "constant": "#C2B0E8",
+    "number": "#EDA572",
+    "string": "#9BCBA4",
+    "attrName": "#ECC062",
+    "builtin": "#7CA5E0",
+    "operator": "#A8B5C9",
+    "variable": "#ECEEEB",
+    "attrValue": "#9BCBA4",
+    "keyword": "#E5B654",
+    "function": "#8FB8F0",
+    "className": "#7AC4B0",
+    "regex": "#EDA572"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/wheatfield-crows-home.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/wheatfield-crows-chat.webp",
+      "rendering": "auto",
+      "opacity": 0.72
+    },
+    "chatColumn": {
+      "src": "assets/wheatfield-crows-column.svg",
+      "rendering": "auto",
+      "opacity": 0.94
+    }
+  }
+}

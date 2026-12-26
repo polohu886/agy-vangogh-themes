@@ -1,0 +1,62 @@
+{
+  "id": "cafe-terrace",
+  "label": "夜晚露天咖啡座 · Café Terrace at Night",
+  "mode": "dark",
+  "seeds": {
+    "background": "#161B29",
+    "foreground": "#EFECE6",
+    "primary": "#F0BE59",
+    "primaryForeground": "#161922",
+    "codeForeground": "#8BB8F2",
+    "sidebar": "#111622",
+    "card": "#1D2436",
+    "homeGlow": "#F0BE5928",
+    "border": "#A9B8D422",
+    "cardBorder": "#F0BE5934",
+    "link": "#F0BE59",
+    "success": "#82C99F",
+    "warning": "#F2C466",
+    "error": "#ED8A7E",
+    "sidebarStrong": "#0C101A",
+    "cardStrong": "#252E44",
+    "borderStrong": "#A9B8D43C",
+    "cardBorderStrong": "#F0BE5954"
+  },
+  "syntax": {
+    "comment": "#929EB5",
+    "punctuation": "#AEB6C8",
+    "property": "#8BB8F2",
+    "deleted": "#ED8A7E",
+    "inserted": "#82C99F",
+    "tag": "#F0BE59",
+    "constant": "#CBB6EC",
+    "number": "#EFA272",
+    "string": "#A8CF9E",
+    "attrName": "#F2C466",
+    "builtin": "#7AA6E6",
+    "operator": "#AEB6C8",
+    "variable": "#EFECE6",
+    "attrValue": "#A8CF9E",
+    "keyword": "#F0BE59",
+    "function": "#8BB8F2",
+    "className": "#E8B088",
+    "regex": "#EFA272"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/cafe-terrace-home.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/cafe-terrace-chat.webp",
+      "rendering": "auto",
+      "opacity": 0.72
+    },
+    "chatColumn": {
+      "src": "assets/cafe-terrace-column.svg",
+      "rendering": "auto",
+      "opacity": 0.94
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "agy-vangogh-themes",
+  "displayName": "AGY Van Gogh Gallery",
+  "version": "1.0.0",
+  "description": "Ten curated museum-grade Vincent van Gogh native themes (5 Dark + 5 Light) for Google Antigravity App — genuine public-domain oil paintings, silk-soft center-feathered chat backdrops, 9-stop Gaussian veil chatColumn SVGs with gilded double rails and breathing starlight corners. Zero injection, 100% WCAG AA.",
+  "logo": "assets/logo.svg",
+  "license": "MIT",
+  "author": {
+    "name": "Khalil",
+    "url": "https://github.com/polohu886"
+  },
+  "homepage": "https://github.com/polohu886/agy-vangogh-themes",
+  "repository": "https://github.com/polohu886/agy-vangogh-themes",
+  "keywords": [
+    "antigravity-theme",
+    "van-gogh",
+    "starry-night",
+    "impressionism",
+    "oil-painting",
+    "light-and-dark",
+    "wcag-aa"
+  ],
+  "suggestedPrompts": [
+    "打开 AGY Van Gogh Gallery 切换星月夜、罗纳河星夜、盛开的杏花或鸢尾花主题",
+    "微调某幅梵高主题的羽化浓度、模糊度或双轨颜色"
+  ]
+}

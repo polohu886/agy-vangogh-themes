@@ -1,0 +1,62 @@
+{
+  "id": "irises",
+  "label": "鸢尾花 · Irises",
+  "mode": "light",
+  "seeds": {
+    "background": "#ECEEE8",
+    "foreground": "#1F2622",
+    "primary": "#3E4F8E",
+    "primaryForeground": "#F7F8FA",
+    "codeForeground": "#2E6850",
+    "sidebar": "#E2E6DE",
+    "card": "#F6F7F3",
+    "homeGlow": "#3E4F8E22",
+    "border": "#1F26221E",
+    "cardBorder": "#3E4F8E2E",
+    "link": "#3E4F8E",
+    "success": "#2C6B50",
+    "warning": "#945B18",
+    "error": "#A63B38",
+    "sidebarStrong": "#D6DCD1",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#1F262236",
+    "cardBorderStrong": "#3E4F8E4E"
+  },
+  "syntax": {
+    "comment": "#59635C",
+    "punctuation": "#4F5952",
+    "property": "#3E4F8E",
+    "deleted": "#A63B38",
+    "inserted": "#2C6B50",
+    "tag": "#3E4F8E",
+    "constant": "#694285",
+    "number": "#945B18",
+    "string": "#2C6B50",
+    "attrName": "#945B18",
+    "builtin": "#2E6182",
+    "operator": "#4F5952",
+    "variable": "#1F2622",
+    "attrValue": "#2C6B50",
+    "keyword": "#9E5332",
+    "function": "#3E4F8E",
+    "className": "#2E6850",
+    "regex": "#A63B38"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/irises-home.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/irises-chat.webp",
+      "rendering": "auto",
+      "opacity": 0.62
+    },
+    "chatColumn": {
+      "src": "assets/irises-column.svg",
+      "rendering": "auto",
+      "opacity": 0.96
+    }
+  }
+}

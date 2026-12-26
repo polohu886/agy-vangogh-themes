@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="vg-logo-sky" cx="35%" cy="30%" r="75%">
+      <stop offset="0%" stop-color="#27477A"/>
+      <stop offset="55%" stop-color="#141F36"/>
+      <stop offset="100%" stop-color="#0D1422"/>
+    </radialGradient>
+    <linearGradient id="vg-logo-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7DF8B"/>
+      <stop offset="55%" stop-color="#E6C267"/>
+      <stop offset="100%" stop-color="#C8933B"/>
+    </linearGradient>
+    <linearGradient id="vg-logo-swirl" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#7DB8EE" stop-opacity="0.15"/>
+      <stop offset="45%" stop-color="#7DB8EE" stop-opacity="0.9"/>
+      <stop offset="75%" stop-color="#E8C468" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#A8B2F0" stop-opacity="0.15"/>
+    </linearGradient>
+    <clipPath id="vg-logo-clip">
+      <circle cx="64" cy="64" r="58"/>
+    </clipPath>
+  </defs>
+  <circle cx="64" cy="64" r="61" fill="none" stroke="url(#vg-logo-gold)" stroke-width="2.2" stroke-opacity="0.72"/>
+  <circle cx="64" cy="64" r="58" fill="url(#vg-logo-sky)"/>
+  <g clip-path="url(#vg-logo-clip)">
+    <!-- Stylized swirling starry sky strokes -->
+    <path d="M-8,68 C22,38 48,40 62,60 C74,77 96,76 134,44" fill="none" stroke="url(#vg-logo-swirl)" stroke-width="6.5" stroke-linecap="round"/>
+    <path d="M-6,84 C26,62 50,64 68,82 C86,98 112,92 136,68" fill="none" stroke="#6EBAC9" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+    <path d="M18,52 C32,36 48,36 56,48 C62,56 54,66 44,62 C36,59 38,49 46,48" fill="none" stroke="#93C6F5" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>
+    <!-- Glowing crescent moon -->
+    <circle cx="90" cy="36" r="19" fill="#E6C267" fill-opacity="0.18"/>
+    <circle cx="90" cy="36" r="13.5" fill="#E6C267" fill-opacity="0.28"/>
+    <path d="M95,25 A12,12 0 1,0 99,45 A9.5,9.5 0 1,1 95,25 Z" fill="url(#vg-logo-gold)"/>
+    <!-- Painterly star halos -->
+    <circle cx="32" cy="33" r="6" fill="#E8C468" fill-opacity="0.26"/>
+    <circle cx="32" cy="33" r="2.6" fill="#F7E59D"/>
+    <circle cx="58" cy="24" r="4.5" fill="#A8D0F8" fill-opacity="0.28"/>
+    <circle cx="58" cy="24" r="1.9" fill="#EAF4FF"/>
+    <!-- Subtle dark cypress silhouette -->
+    <path d="M22,122 C24,96 27,76 30,54 C33,76 37,96 42,122 Z" fill="#0B121D"/>
+    <!-- Horizon hill curve -->
+    <path d="M-2,102 C28,90 58,96 86,88 C108,82 122,88 130,92 L130,126 L-2,126 Z" fill="#101A2B"/>
+  </g>
+</svg>

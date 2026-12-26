@@ -1,0 +1,62 @@
+{
+  "id": "wheatfield-cypresses",
+  "label": "麦田与柏树 · Wheatfield with Cypresses",
+  "mode": "light",
+  "seeds": {
+    "background": "#EFECE1",
+    "foreground": "#242620",
+    "primary": "#2B5E7E",
+    "primaryForeground": "#FAF8F2",
+    "codeForeground": "#2C5E45",
+    "sidebar": "#E6E1D3",
+    "card": "#F7F5EE",
+    "homeGlow": "#B5842E24",
+    "border": "#2426201E",
+    "cardBorder": "#2B5E7E2E",
+    "link": "#2B5E7E",
+    "success": "#2C6949",
+    "warning": "#966212",
+    "error": "#A83B32",
+    "sidebarStrong": "#DDD7C6",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#24262036",
+    "cardBorderStrong": "#2B5E7E4C"
+  },
+  "syntax": {
+    "comment": "#62665B",
+    "punctuation": "#565A50",
+    "property": "#2B5E7E",
+    "deleted": "#A83B32",
+    "inserted": "#2C6949",
+    "tag": "#2B5E7E",
+    "constant": "#6A4B82",
+    "number": "#966212",
+    "string": "#2C6949",
+    "attrName": "#966212",
+    "builtin": "#2B5E7E",
+    "operator": "#565A50",
+    "variable": "#242620",
+    "attrValue": "#2C6949",
+    "keyword": "#9A4A2E",
+    "function": "#2B5E7E",
+    "className": "#2C5E45",
+    "regex": "#A83B32"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/wheatfield-cypresses-home.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/wheatfield-cypresses-chat.webp",
+      "rendering": "auto",
+      "opacity": 0.62
+    },
+    "chatColumn": {
+      "src": "assets/wheatfield-cypresses-column.svg",
+      "rendering": "auto",
+      "opacity": 0.96
+    }
+  }
+}

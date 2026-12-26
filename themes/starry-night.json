@@ -1,0 +1,62 @@
+{
+  "id": "starry-night",
+  "label": "星月夜 · Starry Night",
+  "mode": "dark",
+  "seeds": {
+    "background": "#131C2D",
+    "foreground": "#EAEFF6",
+    "primary": "#E8C468",
+    "primaryForeground": "#111826",
+    "codeForeground": "#93C6F5",
+    "sidebar": "#0F1726",
+    "card": "#1A253A",
+    "homeGlow": "#E8C46828",
+    "border": "#9EBCE022",
+    "cardBorder": "#E8C46834",
+    "link": "#8CC2F2",
+    "success": "#82C9A5",
+    "warning": "#ECC86E",
+    "error": "#EE8A82",
+    "sidebarStrong": "#0B111D",
+    "cardStrong": "#213049",
+    "borderStrong": "#9EBCE03C",
+    "cardBorderStrong": "#E8C46854"
+  },
+  "syntax": {
+    "comment": "#8CA1BE",
+    "punctuation": "#A6B8D1",
+    "property": "#93C6F5",
+    "deleted": "#EE8A82",
+    "inserted": "#82C9A5",
+    "tag": "#E8C468",
+    "constant": "#C7B3F0",
+    "number": "#F0A978",
+    "string": "#9AD1A8",
+    "attrName": "#ECC86E",
+    "builtin": "#8CC2F2",
+    "operator": "#A6B8D1",
+    "variable": "#EAEFF6",
+    "attrValue": "#9AD1A8",
+    "keyword": "#E8C468",
+    "function": "#8CC2F2",
+    "className": "#7DD3D8",
+    "regex": "#F0A978"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/starry-night-home.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/starry-night-chat.webp",
+      "rendering": "auto",
+      "opacity": 0.72
+    },
+    "chatColumn": {
+      "src": "assets/starry-night-column.svg",
+      "rendering": "auto",
+      "opacity": 0.94
+    }
+  }
+}

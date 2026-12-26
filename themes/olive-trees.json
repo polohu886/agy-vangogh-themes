@@ -1,0 +1,62 @@
+{
+  "id": "olive-trees",
+  "label": "落日橄榄树 · Olive Trees",
+  "mode": "light",
+  "seeds": {
+    "background": "#F1ECE2",
+    "foreground": "#24261E",
+    "primary": "#3B6644",
+    "primaryForeground": "#FAF8F2",
+    "codeForeground": "#2F5E7A",
+    "sidebar": "#E7E0D3",
+    "card": "#F8F5EE",
+    "homeGlow": "#A8641C22",
+    "border": "#24261E1E",
+    "cardBorder": "#3B66442E",
+    "link": "#2F5E7A",
+    "success": "#346B46",
+    "warning": "#9A5C14",
+    "error": "#A83E34",
+    "sidebarStrong": "#DDD5C4",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#24261E36",
+    "cardBorderStrong": "#3B66444E"
+  },
+  "syntax": {
+    "comment": "#646658",
+    "punctuation": "#585A4D",
+    "property": "#2F5E7A",
+    "deleted": "#A83E34",
+    "inserted": "#346B46",
+    "tag": "#3B6644",
+    "constant": "#6E4A7D",
+    "number": "#9A5C14",
+    "string": "#346B46",
+    "attrName": "#9A5C14",
+    "builtin": "#2F5E7A",
+    "operator": "#585A4D",
+    "variable": "#24261E",
+    "attrValue": "#346B46",
+    "keyword": "#A85624",
+    "function": "#2F5E7A",
+    "className": "#3B6644",
+    "regex": "#A83E34"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/olive-trees-home.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/olive-trees-chat.webp",
+      "rendering": "auto",
+      "opacity": 0.62
+    },
+    "chatColumn": {
+      "src": "assets/olive-trees-column.svg",
+      "rendering": "auto",
+      "opacity": 0.96
+    }
+  }
+}

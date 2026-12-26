@@ -1,0 +1,62 @@
+{
+  "id": "rhone-night",
+  "label": "罗纳河星夜 · Rhône Night",
+  "mode": "dark",
+  "seeds": {
+    "background": "#121D25",
+    "foreground": "#E8EEF2",
+    "primary": "#6EBAC9",
+    "primaryForeground": "#0C151B",
+    "codeForeground": "#E8C36E",
+    "sidebar": "#0E171E",
+    "card": "#192731",
+    "homeGlow": "#E8C36E26",
+    "border": "#9EC4D422",
+    "cardBorder": "#6EBAC934",
+    "link": "#E8C36E",
+    "success": "#84CCA3",
+    "warning": "#ECC572",
+    "error": "#EB8B84",
+    "sidebarStrong": "#0A1218",
+    "cardStrong": "#20323F",
+    "borderStrong": "#9EC4D43C",
+    "cardBorderStrong": "#6EBAC952"
+  },
+  "syntax": {
+    "comment": "#89A2B0",
+    "punctuation": "#A5BAC6",
+    "property": "#7EC9D9",
+    "deleted": "#EB8B84",
+    "inserted": "#84CCA3",
+    "tag": "#6EBAC9",
+    "constant": "#C9B8EB",
+    "number": "#EEA97A",
+    "string": "#E8C36E",
+    "attrName": "#ECC572",
+    "builtin": "#95C4EE",
+    "operator": "#A5BAC6",
+    "variable": "#E8EEF2",
+    "attrValue": "#E8C36E",
+    "keyword": "#7EC9D9",
+    "function": "#95C4EE",
+    "className": "#8ED8CC",
+    "regex": "#EEA97A"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/rhone-night-home.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/rhone-night-chat.webp",
+      "rendering": "auto",
+      "opacity": 0.72
+    },
+    "chatColumn": {
+      "src": "assets/rhone-night-column.svg",
+      "rendering": "auto",
+      "opacity": 0.94
+    }
+  }
+}

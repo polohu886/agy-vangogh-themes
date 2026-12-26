@@ -1,0 +1,62 @@
+{
+  "id": "arles-bedroom",
+  "label": "阿尔勒的卧室 · The Bedroom",
+  "mode": "light",
+  "seeds": {
+    "background": "#EEECE6",
+    "foreground": "#23252A",
+    "primary": "#2F5D8A",
+    "primaryForeground": "#FAF9F6",
+    "codeForeground": "#2A6356",
+    "sidebar": "#E4E1D9",
+    "card": "#F7F6F1",
+    "homeGlow": "#9B651B22",
+    "border": "#23252A1E",
+    "cardBorder": "#2F5D8A2E",
+    "link": "#2F5D8A",
+    "success": "#2B6B52",
+    "warning": "#966016",
+    "error": "#A83C36",
+    "sidebarStrong": "#D9D5CB",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#23252A36",
+    "cardBorderStrong": "#2F5D8A4E"
+  },
+  "syntax": {
+    "comment": "#5F626A",
+    "punctuation": "#54575F",
+    "property": "#2F5D8A",
+    "deleted": "#A83C36",
+    "inserted": "#2B6B52",
+    "tag": "#2F5D8A",
+    "constant": "#664885",
+    "number": "#966016",
+    "string": "#2B6B52",
+    "attrName": "#966016",
+    "builtin": "#2A6356",
+    "operator": "#54575F",
+    "variable": "#23252A",
+    "attrValue": "#2B6B52",
+    "keyword": "#9E443A",
+    "function": "#2F5D8A",
+    "className": "#2A6356",
+    "regex": "#A83C36"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/arles-bedroom-home.webp",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/arles-bedroom-chat.webp",
+      "rendering": "auto",
+      "opacity": 0.62
+    },
+    "chatColumn": {
+      "src": "assets/arles-bedroom-column.svg",
+      "rendering": "auto",
+      "opacity": 0.96
+    }
+  }
+}
