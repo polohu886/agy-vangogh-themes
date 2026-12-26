@@ -6,6 +6,8 @@ Ten museum-grade native UI themes (**5 Dark + 5 Light**) for **Google Antigravit
 
 ![AGY Van Gogh Gallery — 10 Themes Showcase](docs/showcase.webp)
 
+**[Live Gallery Preview](https://polohu886.github.io/agy-vangogh-themes/)** · **[Download `v1.0.0` ZIP](https://github.com/polohu886/agy-vangogh-themes/releases/latest/download/agy-vangogh-themes-v1.0.0.zip)** · **[GitHub Releases](https://github.com/polohu886/agy-vangogh-themes/releases)**
+
 ---
 
 ## Highlights
@@ -56,6 +58,8 @@ git clone https://github.com/polohu886/agy-vangogh-themes.git ~/.gemini/config/p
 git clone https://github.com/polohu886/agy-vangogh-themes.git "$env:USERPROFILE\.gemini\config\plugins\agy-vangogh-themes"
 ```
 
+**Without Git (ZIP download):** Download [`agy-vangogh-themes-v1.0.0.zip`](https://github.com/polohu886/agy-vangogh-themes/releases/latest/download/agy-vangogh-themes-v1.0.0.zip) and extract it into `~/.gemini/config/plugins/` (Windows: `%USERPROFILE%\.gemini\config\plugins\`) so that `plugin.json` lives directly at `.../agy-vangogh-themes/plugin.json`.
+
 Then open **Plugins → AGY Van Gogh Gallery** and click **Apply** on any theme card (or switch anytime under **Settings → Appearance → Preset**).
 
 ---
@@ -64,3 +68,4 @@ Then open **Plugins → AGY Van Gogh Gallery** and click **Apply** on any theme 
 
 - **Plugin configuration, SVG overlays, and documentation:** [MIT License](LICENSE).
 - **Vincent van Gogh paintings:** Public Domain (CC0 / expired copyright), sourced from Wikimedia Commons museum collections.
+- **Inspiration credit:** Feathered `chatColumn` SVG layout concept inspired by [AGY Shachi Noir Themes](https://github.com/Blacstar7/agy-shachi-noir-themes) (MIT License); all paintings, palettes, 9-stop double-rail starlight SVGs, logo, and gallery showcase are independently authored.

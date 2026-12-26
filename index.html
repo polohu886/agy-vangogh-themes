@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGY Van Gogh Gallery — Live Preview</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: #0e1522;
+      color: #eaeff6;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    a { color: inherit; text-decoration: none; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 20px 56px; }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(158,188,224,0.16);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { width: 42px; height: 42px; border-radius: 50%; }
+    .brand h1 { font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand p { font-size: 12px; color: #9db0ca; }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(158,188,224,0.22);
+      background: #172133;
+      color: #eaeff6;
+      cursor: pointer;
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+    .btn:hover { background: #202d45; border-color: rgba(232,196,104,0.48); }
+    .btn-primary {
+      background: #e8c468;
+      color: #111826;
+      border-color: #e8c468;
+    }
+    .btn-primary:hover { background: #f0d07a; border-color: #f0d07a; }
+
+    /* Controls bar */
+    .stage-header {
+      margin-top: 24px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .active-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+    .active-meta h2 { font-size: 18px; font-weight: 650; }
+    .active-meta span { font-size: 12px; color: #9db0ca; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .seg {
+      display: inline-flex;
+      background: #141d2e;
+      border: 1px solid rgba(158,188,224,0.18);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg button {
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: #9db0ca;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .seg button.active { background: #e8c468; color: #111826; }
+
+    /* Mockup Stage */
+    .stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 360px;
+      max-height: 600px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(232,196,104,0.28);
+      box-shadow: 0 22px 60px rgba(0,0,0,0.45);
+      transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+    }
+    .view { position: absolute; inset: 0; display: none; }
+    .view.active { display: block; }
+
+    /* Home view */
+    .home-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .home-mask { position: absolute; inset: 0; pointer-events: none; }
+    .home-overlay {
+      position: relative;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 24px 20px 44px;
+      gap: 16px;
+    }
+    .home-pill {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 550;
+      border: 1px solid transparent;
+    }
+    .home-composer {
+      width: 100%;
+      max-width: 560px;
+      border-radius: 16px;
+      padding: 13px 14px 13px 18px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.22);
+    }
+    .composer-send {
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 650;
+      flex-shrink: 0;
+    }
+
+    /* Chat view */
+    .chat-shell {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      width: 100%;
+      height: 100%;
+    }
+    @media (max-width: 720px) {
+      .chat-shell { grid-template-columns: 1fr; }
+      .sidebar { display: none !important; }
+      .stage { aspect-ratio: auto; min-height: 440px; }
+    }
+    .sidebar {
+      padding: 16px 14px;
+      border-right: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .sb-head { display: flex; align-items: center; justify-content: space-between; font-size: 12px; font-weight: 650; }
+    .sb-new {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 650;
+      text-align: center;
+      margin-top: 12px;
+    }
+    .sb-list { display: flex; flex-direction: column; gap: 6px; margin-top: 14px; font-size: 12px; }
+    .sb-item { padding: 8px 10px; border-radius: 8px; border: 1px solid transparent; opacity: 0.78; }
+    .sb-item.active { opacity: 1; font-weight: 600; }
+    .sb-foot { font-size: 11px; opacity: 0.68; border-top: 1px solid transparent; padding-top: 10px; }
+
+    .chat-pane { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
+    .chat-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .chat-col-wrap {
+      position: relative;
+      height: 100%;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .chat-col-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      pointer-events: none;
+    }
+    .chat-content { position: relative; display: flex; flex-direction: column; gap: 12px; }
+    .user-bubble {
+      margin-left: auto;
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      font-size: 13px;
+    }
+    .asst-prose { font-size: 13px; line-height: 1.62; }
+    .inline-code { padding: 1px 6px; border-radius: 5px; font-size: 12px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; font-size: 11px; font-weight: 600; }
+    .badge { padding: 2px 9px; border-radius: 999px; border: 1px solid currentColor; }
+    .code-card {
+      border-radius: 10px;
+      border: 1px solid transparent;
+      overflow: hidden;
+      font-size: 12px;
+    }
+    .code-head {
+      padding: 6px 12px;
+      border-bottom: 1px solid transparent;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+    }
+    .code-card pre { padding: 11px 14px; overflow-x: auto; line-height: 1.55; }
+    .chat-composer {
+      position: relative;
+      border-radius: 12px;
+      padding: 9px 10px 9px 14px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    /* Gallery Grid */
+    .section-title {
+      margin-top: 28px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: 0.03em;
+      color: #b7c6db;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 980px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 580px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .card {
+      background: #141d2e;
+      border: 1px solid rgba(158,188,224,0.16);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(232,196,104,0.48); }
+    .card.active { border-color: #e8c468; box-shadow: 0 0 0 2px rgba(232,196,104,0.28); }
+    .card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .card-body { padding: 9px 10px; }
+    .card-title { font-size: 12px; font-weight: 650; color: #eaeff6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-sub { font-size: 11px; color: #9db0ca; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+    .swatches { display: flex; gap: 4px; margin-top: 7px; }
+    .swatches span { width: 12px; height: 12px; border-radius: 3px; border: 1px solid rgba(255,255,255,0.18); }
+
+    /* Install section */
+    .install-box {
+      margin-top: 34px;
+      background: #141d2e;
+      border: 1px solid rgba(158,188,224,0.18);
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 780px) { .install-box { grid-template-columns: 1fr; } }
+    .install-item h3 { font-size: 12px; font-weight: 650; color: #e8c468; margin-bottom: 8px; }
+    .cmd-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0d1422;
+      border: 1px solid rgba(158,188,224,0.16);
+      border-radius: 9px;
+      padding: 9px 10px;
+    }
+    .cmd-row code {
+      flex: 1;
+      min-width: 0;
+      font-size: 11.5px;
+      color: #c8d8ee;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .copy-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(158,188,224,0.22);
+      background: #1a263b;
+      color: #eaeff6;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .copy-btn:hover { border-color: #e8c468; }
+
+    footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(158,188,224,0.14);
+      font-size: 12px;
+      color: #8ea2be;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a { color: #93c6f5; text-decoration: underline; text-underline-offset: 2px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="AGY Van Gogh Gallery logo" />
+        <div>
+          <h1>AGY Van Gogh Gallery</h1>
+          <p id="subtitle">10 套梵高博物馆真迹原生主题（5 深色 + 5 浅色）· 零脚本 · 零注入 · WCAG AA</p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="lang-toggle" class="btn" type="button">EN / 中文</button>
+        <a class="btn" href="https://github.com/polohu886/agy-vangogh-themes" target="_blank" rel="noopener">GitHub ★</a>
+        <a class="btn btn-primary" href="https://github.com/polohu886/agy-vangogh-themes/releases/latest/download/agy-vangogh-themes-v1.0.0.zip" target="_blank" rel="noopener" id="dl-btn">下载 ZIP v1.0.0</a>
+      </div>
+    </header>
+
+    <div class="stage-header">
+      <div class="active-meta">
+        <h2 id="active-title">星月夜 · Starry Night</h2>
+        <span id="active-museum">纽约 MoMA · 1889</span>
+      </div>
+      <div class="controls">
+        <div class="seg" role="tablist">
+          <button id="tab-home" class="active" type="button">主页 Home</button>
+          <button id="tab-chat" type="button">对话 Chat</button>
+        </div>
+        <button id="contrast-btn" class="btn" type="button">Strong Contrast: Off</button>
+      </div>
+    </div>
+
+    <div id="stage" class="stage">
+      <!-- HOME VIEW -->
+      <div id="view-home" class="view active">
+        <img id="home-img" class="home-img" alt="Home wallpaper preview" />
+        <div id="home-mask" class="home-mask"></div>
+        <div class="home-overlay">
+          <div id="home-pill" class="home-pill">今晚想从哪一幅灵感开始？</div>
+          <div id="home-composer" class="home-composer">
+            <span id="home-placeholder" style="font-size:13px;opacity:0.7;">输入提示词开始新对话…</span>
+            <span id="home-send" class="composer-send">发送</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHAT VIEW -->
+      <div id="view-chat" class="view">
+        <div class="chat-shell">
+          <aside id="sidebar" class="sidebar">
+            <div>
+              <div class="sb-head">
+                <span id="sb-brand">Van Gogh Gallery</span>
+                <span style="opacity:0.6;font-size:11px;">v1.0</span>
+              </div>
+              <div id="sb-new" class="sb-new">+ 新建对话</div>
+              <div class="sb-list">
+                <div id="sb-item-1" class="sb-item active">羽化双轨与配色预览</div>
+                <div class="sb-item">语法高亮 WCAG AA</div>
+                <div class="sb-item">Zero-Injection Plugin</div>
+              </div>
+            </div>
+            <div id="sb-foot" class="sb-foot">100% Native · MIT License</div>
+          </aside>
+          <main class="chat-pane">
+            <img id="chat-bg" class="chat-bg" alt="Chat backdrop preview" />
+            <div class="chat-col-wrap">
+              <img id="chat-col-svg" class="chat-col-svg" alt="Feathered gallery column SVG" />
+              <div class="chat-content">
+                <div id="user-bubble" class="user-bubble">展示一下这幅画在对话界面的羽化背景与代码高亮效果。</div>
+                <div class="asst-prose">
+                  <span id="prose-lead">已应用丝柔中心羽化背景与 9 阶高斯遮罩，内联代码</span>
+                  <code id="inline-code" class="inline-code">themes/starry-night.json</code>
+                  <span id="prose-mid">与链接</span>
+                  <a id="prose-link" href="#install" style="text-decoration:underline;text-underline-offset:2px;font-weight:600;">安装说明</a>
+                  <span id="prose-end">保持清晰护眼。</span>
+                  <div class="badges">
+                    <span id="badge-ok" class="badge">● WCAG AA</span>
+                    <span id="badge-warn" class="badge">● 9-Stop Veil</span>
+                    <span id="badge-err" class="badge">● 0 Scripts</span>
+                  </div>
+                </div>
+                <div id="code-card" class="code-card">
+                  <div id="code-head" class="code-head">
+                    <span>gallery.ts</span>
+                    <span>Syntax Preview</span>
+                  </div>
+                  <pre><code id="code-body"></code></pre>
+                </div>
+              </div>
+              <div id="chat-composer" class="chat-composer">
+                <span style="opacity:0.7;">继续对话…</span>
+                <span id="chat-send" class="composer-send">发送</span>
+              </div>
+            </div>
+          </main>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title" id="dark-heading">Dark Mode · 深色夜景 (5)</div>
+    <div id="grid-dark" class="grid"></div>
+
+    <div class="section-title" id="light-heading">Light Mode · 浅色日间 (5)</div>
+    <div id="grid-light" class="grid"></div>
+
+    <section id="install" class="install-box">
+      <div class="install-item">
+        <h3>Windows (PowerShell)</h3>
+        <div class="cmd-row">
+          <code id="cmd-win">git clone https://github.com/polohu886/agy-vangogh-themes.git "$env:USERPROFILE\.gemini\config\plugins\agy-vangogh-themes"</code>
+          <button class="copy-btn" data-copy="cmd-win" type="button">复制</button>
+        </div>
+      </div>
+      <div class="install-item">
+        <h3>macOS / Linux</h3>
+        <div class="cmd-row">
+          <code id="cmd-unix">git clone https://github.com/polohu886/agy-vangogh-themes.git ~/.gemini/config/plugins/agy-vangogh-themes</code>
+          <button class="copy-btn" data-copy="cmd-unix" type="button">复制</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        Plugin &amp; SVGs: <a href="https://github.com/polohu886/agy-vangogh-themes/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> ·
+        Paintings: Public Domain (Wikimedia Commons) ·
+        Inspired by <a href="https://github.com/Blacstar7/agy-shachi-noir-themes" target="_blank" rel="noopener">AGY Shachi Noir Themes</a> (MIT)
+      </div>
+      <div><a href="https://github.com/polohu886/agy-vangogh-themes" target="_blank" rel="noopener">polohu886/agy-vangogh-themes</a></div>
+    </footer>
+  </div>
+
+  <script>
+    const THEMES = [{"id": "starry-night", "label": "星月夜 · Starry Night", "mode": "dark", "seeds": {"background": "#131C2D", "foreground": "#EAEFF6", "primary": "#E8C468", "primaryForeground": "#111826", "codeForeground": "#93C6F5", "sidebar": "#0F1726", "card": "#1A253A", "homeGlow": "#E8C46828", "border": "#9EBCE022", "cardBorder": "#E8C46834", "link": "#8CC2F2", "success": "#82C9A5", "warning": "#ECC86E", "error": "#EE8A82", "sidebarStrong": "#0B111D", "cardStrong": "#213049", "borderStrong": "#9EBCE03C", "cardBorderStrong": "#E8C46854"}, "syntax": {"comment": "#8CA1BE", "punctuation": "#A6B8D1", "property": "#93C6F5", "deleted": "#EE8A82", "inserted": "#82C9A5", "tag": "#E8C468", "constant": "#C7B3F0", "number": "#F0A978", "string": "#9AD1A8", "attrName": "#ECC86E", "builtin": "#8CC2F2", "operator": "#A6B8D1", "variable": "#EAEFF6", "attrValue": "#9AD1A8", "keyword": "#E8C468", "function": "#8CC2F2", "className": "#7DD3D8", "regex": "#F0A978"}, "wallpapers": {"home": {"src": "assets/starry-night-home.webp", "rendering": "auto", "opacity": 1}, "chat": {"src": "assets/starry-night-chat.webp", "rendering": "auto", "opacity": 0.72}, "chatColumn": {"src": "assets/starry-night-column.svg", "rendering": "auto", "opacity": 0.94}}, "meta": {"titleEn": "The Starry Night", "museumEn": "MoMA, New York · 1889", "museumZh": "纽约 MoMA · 1889"}}, {"id": "rhone-night", "label": "罗纳河星夜 · Rhône Night", "mode": "dark", "seeds": {"background": "#121D25", "foreground": "#E8EEF2", "primary": "#6EBAC9", "primaryForeground": "#0C151B", "codeForeground": "#E8C36E", "sidebar": "#0E171E", "card": "#192731", "homeGlow": "#E8C36E26", "border": "#9EC4D422", "cardBorder": "#6EBAC934", "link": "#E8C36E", "success": "#84CCA3", "warning": "#ECC572", "error": "#EB8B84", "sidebarStrong": "#0A1218", "cardStrong": "#20323F", "borderStrong": "#9EC4D43C", "cardBorderStrong": "#6EBAC952"}, "syntax": {"comment": "#89A2B0", "punctuation": "#A5BAC6", "property": "#7EC9D9", "deleted": "#EB8B84", "inserted": "#84CCA3", "tag": "#6EBAC9", "constant": "#C9B8EB", "number": "#EEA97A", "string": "#E8C36E", "attrName": "#ECC572", "builtin": "#95C4EE", "operator": "#A5BAC6", "variable": "#E8EEF2", "attrValue": "#E8C36E", "keyword": "#7EC9D9", "function": "#95C4EE", "className": "#8ED8CC", "regex": "#EEA97A"}, "wallpapers": {"home": {"src": "assets/rhone-night-home.webp", "rendering": "auto", "opacity": 1}, "chat": {"src": "assets/rhone-night-chat.webp", "rendering": "auto", "opacity": 0.72}, "chatColumn": {"src": "assets/rhone-night-column.svg", "rendering": "auto", "opacity": 0.94}}, "meta": {"titleEn": "Starry Night Over the Rhône", "museumEn": "Musée d'Orsay, Paris · 1888", "museumZh": "巴黎奥赛博物馆 · 1888"}}, {"id": "wheatfield-crows", "label": "麦田群鸦 · Wheatfield with Crows", "mode": "dark", "seeds": {"background": "#151B28", "foreground": "#ECEEEB", "primary": "#E5B654", "primaryForeground": "#141820", "codeForeground": "#8FB8F0", "sidebar": "#111622", "card": "#1C2436", "homeGlow": "#E5B65424", "border": "#A2B5D122", "cardBorder": "#E5B65432", "link": "#8FB8F0", "success": "#7FC89E", "warning": "#ECC062", "error": "#EC8880", "sidebarStrong": "#0C101A", "cardStrong": "#242E44", "borderStrong": "#A2B5D13C", "cardBorderStrong": "#E5B65450"}, "syntax": {"comment": "#8E9DB5", "punctuation": "#A8B5C9", "property": "#8FB8F0", "deleted": "#EC8880", "inserted": "#7FC89E", "tag": "#E5B654", "constant": "#C2B0E8", "number": "#EDA572", "string": "#9BCBA4", "attrName": "#ECC062", "builtin": "#7CA5E0", "operator": "#A8B5C9", "variable": "#ECEEEB", "attrValue": "#9BCBA4", "keyword": "#E5B654", "function": "#8FB8F0", "className": "#7AC4B0", "regex": "#EDA572"}, "wallpapers": {"home": {"src": "assets/wheatfield-crows-home.webp", "rendering": "auto", "opacity": 1}, "chat": {"src": "assets/wheatfield-crows-chat.webp", "rendering": "auto", "opacity": 0.72}, "chatColumn": {"src": "assets/wheatfield-crows-column.svg", "rendering": "auto", "opacity": 0.94}}, "meta": {"titleEn": "Wheatfield with Crows", "museumEn": "Van Gogh Museum · 1890", "museumZh": "梵高博物馆 · 1890"}}, {"id": "cafe-terrace", "label": "夜晚露天咖啡座 · Café Terrace at Night", "mode": "dark", "seeds": {"background": "#161B29", "foreground": "#EFECE6", "primary": "#F0BE59", "primaryForeground": "#161922", "codeForeground": "#8BB8F2", "sidebar": "#111622", "card": "#1D2436", "homeGlow": "#F0BE5928", "border": "#A9B8D422", "cardBorder": "#F0BE5934", "link": "#F0BE59", "success": "#82C99F", "warning": "#F2C466", "error": "#ED8A7E", "sidebarStrong": "#0C101A", "cardStrong": "#252E44", "borderStrong": "#A9B8D43C", "cardBorderStrong": "#F0BE5954"}, "syntax": {"comment": "#929EB5", "punctuation": "#AEB6C8", "property": "#8BB8F2", "deleted": "#ED8A7E", "inserted": "#82C99F", "tag": "#F0BE59", "constant": "#CBB6EC", "number": "#EFA272", "string": "#A8CF9E", "attrName": "#F2C466", "builtin": "#7AA6E6", "operator": "#AEB6C8", "variable": "#EFECE6", "attrValue": "#A8CF9E", "keyword": "#F0BE59", "function": "#8BB8F2", "className": "#E8B088", "regex": "#EFA272"}, "wallpapers": {"home": {"src": "assets/cafe-terrace-home.webp", "rendering": "auto", "opacity": 1}, "chat": {"src": "assets/cafe-terrace-chat.webp", "rendering": "auto", "opacity": 0.72}, "chatColumn": {"src": "assets/cafe-terrace-column.svg", "rendering": "auto", "opacity": 0.94}}, "meta": {"titleEn": "Café Terrace at Night", "museumEn": "Kröller-Müller Museum · 1888", "museumZh": "库勒-慕勒博物馆 · 1888"}}, {"id": "night-cafe", "label": "夜间咖啡馆 · The Night Café", "mode": "dark", "seeds": {"background": "#201517", "foreground": "#F0EAE6", "primary": "#EBB962", "primaryForeground": "#1D1214", "codeForeground": "#78CCA0", "sidebar": "#191012", "card": "#2A1C1F", "homeGlow": "#EBB96228", "border": "#CCA9A424", "cardBorder": "#EBB96234", "link": "#78CCA0", "success": "#78CCA0", "warning": "#EBB962", "error": "#F08A82", "sidebarStrong": "#120B0D", "cardStrong": "#352327", "borderStrong": "#CCA9A43E", "cardBorderStrong": "#EBB96254"}, "syntax": {"comment": "#A68F8E", "punctuation": "#BEA9A6", "property": "#78CCA0", "deleted": "#F08A82", "inserted": "#78CCA0", "tag": "#EBB962", "constant": "#D4B4E8", "number": "#F0A47A", "string": "#A4D1A6", "attrName": "#EBB962", "builtin": "#8EC0E8", "operator": "#BEA9A6", "variable": "#F0EAE6", "attrValue": "#A4D1A6", "keyword": "#E2857C", "function": "#EBB962", "className": "#78CCA0", "regex": "#F0A47A"}, "wallpapers": {"home": {"src": "assets/night-cafe-home.webp", "rendering": "auto", "opacity": 1}, "chat": {"src": "assets/night-cafe-chat.webp", "rendering": "auto", "opacity": 0.72}, "chatColumn": {"src": "assets/night-cafe-column.svg", "rendering": "auto", "opacity": 0.94}}, "meta": {"titleEn": "The Night Café", "museumEn": "Yale Art Gallery · 1888", "museumZh": "耶鲁大学美术馆 · 1888"}}, {"id": "almond-blossom", "label": "盛开的杏花 · Almond Blossom", "mode": "light", "seeds": {"background": "#E5EFF0", "foreground": "#1A2B30", "primary": "#216677", "primaryForeground": "#F8FCFC", "codeForeground": "#1E5C6B", "sidebar": "#DCE8EA", "card": "#F4F8F8", "homeGlow": "#21667722", "border": "#1A2B301E", "cardBorder": "#2166772E", "link": "#1E5C6B", "success": "#236B50", "warning": "#8E5B1A", "error": "#A8363B", "sidebarStrong": "#D1E0E3", "cardStrong": "#FFFFFF", "borderStrong": "#1A2B3034", "cardBorderStrong": "#2166774C"}, "syntax": {"comment": "#526A70", "punctuation": "#4A6167", "property": "#1E5C6B", "deleted": "#A8363B", "inserted": "#236B50", "tag": "#216677", "constant": "#674685", "number": "#8E5B1A", "string": "#236B50", "attrName": "#8E5B1A", "builtin": "#285B80", "operator": "#4A6167", "variable": "#1A2B30", "attrValue": "#236B50", "keyword": "#8C4B2D", "function": "#285B80", "className": "#1E5C6B", "regex": "#A8363B"}, "wallpapers": {"home": {"src": "assets/almond-blossom-home.webp", "rendering": "auto", "opacity": 1}, "chat": {"src": "assets/almond-blossom-chat.webp", "rendering": "auto", "opacity": 0.62}, "chatColumn": {"src": "assets/almond-blossom-column.svg", "rendering": "auto", "opacity": 0.96}}, "meta": {"titleEn": "Almond Blossom", "museumEn": "Van Gogh Museum · 1890", "museumZh": "梵高博物馆 · 1890"}}, {"id": "wheatfield-cypresses", "label": "麦田与柏树 · Wheatfield with Cypresses", "mode": "light", "seeds": {"background": "#EFECE1", "foreground": "#242620", "primary": "#2B5E7E", "primaryForeground": "#FAF8F2", "codeForeground": "#2C5E45", "sidebar": "#E6E1D3", "card": "#F7F5EE", "homeGlow": "#B5842E24", "border": "#2426201E", "cardBorder": "#2B5E7E2E", "link": "#2B5E7E", "success": "#2C6949", "warning": "#966212", "error": "#A83B32", "sidebarStrong": "#DDD7C6", "cardStrong": "#FFFFFF", "borderStrong": "#24262036", "cardBorderStrong": "#2B5E7E4C"}, "syntax": {"comment": "#62665B", "punctuation": "#565A50", "property": "#2B5E7E", "deleted": "#A83B32", "inserted": "#2C6949", "tag": "#2B5E7E", "constant": "#6A4B82", "number": "#966212", "string": "#2C6949", "attrName": "#966212", "builtin": "#2B5E7E", "operator": "#565A50", "variable": "#242620", "attrValue": "#2C6949", "keyword": "#9A4A2E", "function": "#2B5E7E", "className": "#2C5E45", "regex": "#A83B32"}, "wallpapers": {"home": {"src": "assets/wheatfield-cypresses-home.webp", "rendering": "auto", "opacity": 1}, "chat": {"src": "assets/wheatfield-cypresses-chat.webp", "rendering": "auto", "opacity": 0.62}, "chatColumn": {"src": "assets/wheatfield-cypresses-column.svg", "rendering": "auto", "opacity": 0.96}}, "meta": {"titleEn": "Wheatfield with Cypresses", "museumEn": "The Met, New York · 1889", "museumZh": "纽约大都会博物馆 · 1889"}}, {"id": "irises", "label": "鸢尾花 · Irises", "mode": "light", "seeds": {"background": "#ECEEE8", "foreground": "#1F2622", "primary": "#3E4F8E", "primaryForeground": "#F7F8FA", "codeForeground": "#2E6850", "sidebar": "#E2E6DE", "card": "#F6F7F3", "homeGlow": "#3E4F8E22", "border": "#1F26221E", "cardBorder": "#3E4F8E2E", "link": "#3E4F8E", "success": "#2C6B50", "warning": "#945B18", "error": "#A63B38", "sidebarStrong": "#D6DCD1", "cardStrong": "#FFFFFF", "borderStrong": "#1F262236", "cardBorderStrong": "#3E4F8E4E"}, "syntax": {"comment": "#59635C", "punctuation": "#4F5952", "property": "#3E4F8E", "deleted": "#A63B38", "inserted": "#2C6B50", "tag": "#3E4F8E", "constant": "#694285", "number": "#945B18", "string": "#2C6B50", "attrName": "#945B18", "builtin": "#2E6182", "operator": "#4F5952", "variable": "#1F2622", "attrValue": "#2C6B50", "keyword": "#9E5332", "function": "#3E4F8E", "className": "#2E6850", "regex": "#A63B38"}, "wallpapers": {"home": {"src": "assets/irises-home.webp", "rendering": "auto", "opacity": 1}, "chat": {"src": "assets/irises-chat.webp", "rendering": "auto", "opacity": 0.62}, "chatColumn": {"src": "assets/irises-column.svg", "rendering": "auto", "opacity": 0.96}}, "meta": {"titleEn": "Irises", "museumEn": "J. Paul Getty Museum · 1889", "museumZh": "盖蒂博物馆 · 1889"}}, {"id": "olive-trees", "label": "落日橄榄树 · Olive Trees", "mode": "light", "seeds": {"background": "#F1ECE2", "foreground": "#24261E", "primary": "#3B6644", "primaryForeground": "#FAF8F2", "codeForeground": "#2F5E7A", "sidebar": "#E7E0D3", "card": "#F8F5EE", "homeGlow": "#A8641C22", "border": "#24261E1E", "cardBorder": "#3B66442E", "link": "#2F5E7A", "success": "#346B46", "warning": "#9A5C14", "error": "#A83E34", "sidebarStrong": "#DDD5C4", "cardStrong": "#FFFFFF", "borderStrong": "#24261E36", "cardBorderStrong": "#3B66444E"}, "syntax": {"comment": "#646658", "punctuation": "#585A4D", "property": "#2F5E7A", "deleted": "#A83E34", "inserted": "#346B46", "tag": "#3B6644", "constant": "#6E4A7D", "number": "#9A5C14", "string": "#346B46", "attrName": "#9A5C14", "builtin": "#2F5E7A", "operator": "#585A4D", "variable": "#24261E", "attrValue": "#346B46", "keyword": "#A85624", "function": "#2F5E7A", "className": "#3B6644", "regex": "#A83E34"}, "wallpapers": {"home": {"src": "assets/olive-trees-home.webp", "rendering": "auto", "opacity": 1}, "chat": {"src": "assets/olive-trees-chat.webp", "rendering": "auto", "opacity": 0.62}, "chatColumn": {"src": "assets/olive-trees-column.svg", "rendering": "auto", "opacity": 0.96}}, "meta": {"titleEn": "Olive Trees", "museumEn": "Minneapolis Inst. of Arts · 1889", "museumZh": "明尼阿波利斯美术馆 · 1889"}}, {"id": "arles-bedroom", "label": "阿尔勒的卧室 · The Bedroom", "mode": "light", "seeds": {"background": "#EEECE6", "foreground": "#23252A", "primary": "#2F5D8A", "primaryForeground": "#FAF9F6", "codeForeground": "#2A6356", "sidebar": "#E4E1D9", "card": "#F7F6F1", "homeGlow": "#9B651B22", "border": "#23252A1E", "cardBorder": "#2F5D8A2E", "link": "#2F5D8A", "success": "#2B6B52", "warning": "#966016", "error": "#A83C36", "sidebarStrong": "#D9D5CB", "cardStrong": "#FFFFFF", "borderStrong": "#23252A36", "cardBorderStrong": "#2F5D8A4E"}, "syntax": {"comment": "#5F626A", "punctuation": "#54575F", "property": "#2F5D8A", "deleted": "#A83C36", "inserted": "#2B6B52", "tag": "#2F5D8A", "constant": "#664885", "number": "#966016", "string": "#2B6B52", "attrName": "#966016", "builtin": "#2A6356", "operator": "#54575F", "variable": "#23252A", "attrValue": "#2B6B52", "keyword": "#9E443A", "function": "#2F5D8A", "className": "#2A6356", "regex": "#A83C36"}, "wallpapers": {"home": {"src": "assets/arles-bedroom-home.webp", "rendering": "auto", "opacity": 1}, "chat": {"src": "assets/arles-bedroom-chat.webp", "rendering": "auto", "opacity": 0.62}, "chatColumn": {"src": "assets/arles-bedroom-column.svg", "rendering": "auto", "opacity": 0.96}}, "meta": {"titleEn": "Bedroom in Arles", "museumEn": "Art Institute of Chicago · 1889", "museumZh": "芝加哥艺术学院 · 1889"}}];
+
+    const state = {
+      id: "starry-night",
+      view: "home",
+      strong: false,
+      lang: "zh"
+    };
+
+    const I18N = {
+      zh: {
+        subtitle: "10 套梵高博物馆真迹原生主题（5 深色 + 5 浅色）· 零脚本 · 零注入 · WCAG AA",
+        dl: "下载 ZIP v1.0.0",
+        tabHome: "主页 Home",
+        tabChat: "对话 Chat",
+        homeGreeting: "今晚想从哪一幅灵感开始？",
+        homePlaceholder: "输入提示词开始新对话…",
+        send: "发送",
+        sbNew: "+ 新建对话",
+        userMsg: "展示一下这幅画在对话界面的羽化背景与代码高亮效果。",
+        proseLead: "已应用丝柔中心羽化背景与 9 阶高斯遮罩，内联代码",
+        proseMid: "与链接",
+        proseLink: "安装说明",
+        proseEnd: "保持清晰护眼。",
+        darkHeading: "Dark Mode · 深色夜景 (5)",
+        lightHeading: "Light Mode · 浅色日间 (5)",
+        copy: "复制",
+        copied: "已复制"
+      },
+      en: {
+        subtitle: "10 public-domain Vincent van Gogh native themes (5 Dark + 5 Light) · Zero Injection · WCAG AA",
+        dl: "Download ZIP v1.0.0",
+        tabHome: "Home View",
+        tabChat: "Chat View",
+        homeGreeting: "Which masterpiece inspires today's session?",
+        homePlaceholder: "Ask anything to start a new chat…",
+        send: "Send",
+        sbNew: "+ New Chat",
+        userMsg: "Show how this painting looks with the feathered chat column and syntax highlighting.",
+        proseLead: "Center-feathered backdrop with 9-stop Gaussian veil — inline code",
+        proseMid: "and",
+        proseLink: "install guide",
+        proseEnd: "stay crisp and legible.",
+        darkHeading: "Dark Mode · Nocturnal Works (5)",
+        lightHeading: "Light Mode · Daylight Works (5)",
+        copy: "Copy",
+        copied: "Copied"
+      }
+    };
+
+    function hexToRgb(hex) {
+      const c = hex.replace("#", "").slice(0, 6);
+      return `${parseInt(c.slice(0,2),16)},${parseInt(c.slice(2,4),16)},${parseInt(c.slice(4,6),16)}`;
+    }
+
+    function el(tag, color, text) {
+      const n = document.createElement(tag);
+      if (color) n.style.color = color;
+      n.textContent = text;
+      return n;
+    }
+
+    function renderCode(t) {
+      const s = t.syntax;
+      const body = document.getElementById("code-body");
+      body.textContent = "";
+      const rows = [
+        [el("span", s.comment, `// ${t.meta.titleEn} — native Antigravity theme`)],
+        [el("span", s.keyword, "const "), el("span", s.constant, "THEME_MODE"), el("span", s.operator, " = "), el("span", s.string, `"${t.mode}"`), el("span", s.punctuation, ";")],
+        [el("span", s.keyword, "export function "), el("span", s.function, "applyGallery"), el("span", s.punctuation, "("), el("span", s.variable, "id"), el("span", s.punctuation, ") {")],
+        [el("span", s.punctuation, "  "), el("span", s.keyword, "const "), el("span", s.variable, "veil"), el("span", s.operator, " = "), el("span", s.number, t.mode === "dark" ? "0.72" : "0.82"), el("span", s.punctuation, ";")],
+        [el("span", s.punctuation, "  "), el("span", s.builtin, "console"), el("span", s.punctuation, "."), el("span", s.function, "info"), el("span", s.punctuation, "("), el("span", s.string, `"<`), el("span", s.tag, "theme"), el("span", s.string, ` id=${id} />"`), el("span", s.punctuation, ");")],
+        [el("span", s.punctuation, "  "), el("span", s.keyword, "return "), el("span", s.punctuation, "{ "), el("span", s.property, "veil"), el("span", s.punctuation, ", "), el("span", s.property, "wcag"), el("span", s.punctuation, ": "), el("span", s.string, '"AA"'), el("span", s.punctuation, " };")],
+        [el("span", s.punctuation, "}")]
+      ];
+      rows.forEach((parts, i) => {
+        parts.forEach(p => body.appendChild(p));
+        if (i < rows.length - 1) body.appendChild(document.createTextNode("\n"));
+      });
+    }
+
+    function renderGrids() {
+      const darkGrid = document.getElementById("grid-dark");
+      const lightGrid = document.getElementById("grid-light");
+      darkGrid.textContent = "";
+      lightGrid.textContent = "";
+      THEMES.forEach(t => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "card" + (t.id === state.id ? " active" : "");
+        btn.addEventListener("click", () => { state.id = t.id; render(); });
+
+        const img = document.createElement("img");
+        img.src = t.wallpapers.home.src;
+        img.alt = t.label;
+        img.loading = "lazy";
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = t.label;
+        const sub = document.createElement("div");
+        sub.className = "card-sub";
+        sub.textContent = state.lang === "zh" ? t.meta.museumZh : t.meta.museumEn;
+
+        const sw = document.createElement("div");
+        sw.className = "swatches";
+        [t.seeds.background, t.seeds.card, t.seeds.primary, t.seeds.link, t.seeds.foreground].forEach(hex => {
+          const s = document.createElement("span");
+          s.style.backgroundColor = hex;
+          sw.appendChild(s);
+        });
+
+        body.appendChild(title);
+        body.appendChild(sub);
+        body.appendChild(sw);
+        btn.appendChild(img);
+        btn.appendChild(body);
+
+        (t.mode === "dark" ? darkGrid : lightGrid).appendChild(btn);
+      });
+    }
+
+    function render() {
+      const t = THEMES.find(x => x.id === state.id) || THEMES[0];
+      const L = I18N[state.lang];
+      const s = t.seeds;
+      const sidebar = state.strong ? s.sidebarStrong : s.sidebar;
+      const card = state.strong ? s.cardStrong : s.card;
+      const border = state.strong ? s.borderStrong : s.border;
+      const cardBorder = state.strong ? s.cardBorderStrong : s.cardBorder;
+      const rgb = hexToRgb(s.background);
+      const cardRgb = hexToRgb(card);
+
+      // Copy strings
+      document.getElementById("subtitle").textContent = L.subtitle;
+      document.getElementById("dl-btn").textContent = L.dl;
+      document.getElementById("tab-home").textContent = L.tabHome;
+      document.getElementById("tab-chat").textContent = L.tabChat;
+      document.getElementById("home-pill").textContent = L.homeGreeting;
+      document.getElementById("home-placeholder").textContent = L.homePlaceholder;
+      document.getElementById("home-send").textContent = L.send;
+      document.getElementById("chat-send").textContent = L.send;
+      document.getElementById("sb-new").textContent = L.sbNew;
+      document.getElementById("user-bubble").textContent = L.userMsg;
+      document.getElementById("prose-lead").textContent = L.proseLead;
+      document.getElementById("prose-mid").textContent = L.proseMid;
+      document.getElementById("prose-link").textContent = L.proseLink;
+      document.getElementById("prose-end").textContent = L.proseEnd;
+      document.getElementById("dark-heading").textContent = L.darkHeading;
+      document.getElementById("light-heading").textContent = L.lightHeading;
+      document.querySelectorAll(".copy-btn").forEach(b => b.textContent = L.copy);
+
+      document.getElementById("active-title").textContent = t.label;
+      document.getElementById("active-museum").textContent = state.lang === "zh" ? t.meta.museumZh : t.meta.museumEn;
+      document.getElementById("contrast-btn").textContent = "Strong Contrast: " + (state.strong ? "On" : "Off");
+
+      // Stage views
+      document.getElementById("tab-home").classList.toggle("active", state.view === "home");
+      document.getElementById("tab-chat").classList.toggle("active", state.view === "chat");
+      document.getElementById("view-home").classList.toggle("active", state.view === "home");
+      document.getElementById("view-chat").classList.toggle("active", state.view === "chat");
+
+      const stage = document.getElementById("stage");
+      stage.style.backgroundColor = s.background;
+      stage.style.color = s.foreground;
+      stage.style.borderColor = cardBorder;
+
+      // Home
+      document.getElementById("home-img").src = t.wallpapers.home.src;
+      document.getElementById("home-mask").style.background =
+        `linear-gradient(to bottom, rgba(${rgb},0) 0%, rgba(${rgb},0) 12%, rgba(${rgb},0.38) 35%, rgba(${rgb},0.74) 55%, rgba(${rgb},0.92) 72%, rgba(${rgb},1) 86%, rgba(${rgb},1) 100%)`;
+      const pill = document.getElementById("home-pill");
+      pill.style.backgroundColor = `rgba(${cardRgb},0.72)`;
+      pill.style.borderColor = cardBorder;
+      pill.style.color = s.foreground;
+      const hc = document.getElementById("home-composer");
+      hc.style.backgroundColor = card;
+      hc.style.borderColor = cardBorder;
+      const hs = document.getElementById("home-send");
+      hs.style.backgroundColor = s.primary;
+      hs.style.color = s.primaryForeground;
+
+      // Chat
+      const sb = document.getElementById("sidebar");
+      sb.style.backgroundColor = sidebar;
+      sb.style.borderColor = border;
+      document.getElementById("sb-foot").style.borderColor = border;
+      const sbNew = document.getElementById("sb-new");
+      sbNew.style.backgroundColor = s.primary;
+      sbNew.style.color = s.primaryForeground;
+      const sbItem = document.getElementById("sb-item-1");
+      sbItem.style.backgroundColor = card;
+      sbItem.style.borderColor = cardBorder;
+
+      const chatBg = document.getElementById("chat-bg");
+      chatBg.src = t.wallpapers.chat.src;
+      chatBg.style.opacity = t.wallpapers.chat.opacity;
+      const colSvg = document.getElementById("chat-col-svg");
+      colSvg.src = t.wallpapers.chatColumn.src;
+      colSvg.style.opacity = t.wallpapers.chatColumn.opacity;
+
+      const ub = document.getElementById("user-bubble");
+      ub.style.backgroundColor = card;
+      ub.style.borderColor = cardBorder;
+
+      const ic = document.getElementById("inline-code");
+      ic.textContent = `themes/${t.id}.json`;
+      ic.style.color = s.codeForeground;
+      ic.style.backgroundColor = t.mode === "dark" ? "rgba(255,255,255,0.06)" : "rgba(0,0,0,0.05)";
+      document.getElementById("prose-link").style.color = s.link;
+      document.getElementById("badge-ok").style.color = s.success;
+      document.getElementById("badge-warn").style.color = s.warning;
+      document.getElementById("badge-err").style.color = s.error;
+
+      const cc = document.getElementById("code-card");
+      cc.style.backgroundColor = t.mode === "dark" ? `rgba(${cardRgb},0.74)` : `rgba(${cardRgb},0.84)`;
+      cc.style.borderColor = cardBorder;
+      document.getElementById("code-head").style.borderColor = border;
+      document.getElementById("code-head").style.color = t.syntax.comment;
+
+      const chc = document.getElementById("chat-composer");
+      chc.style.backgroundColor = card;
+      chc.style.borderColor = cardBorder;
+      const cs = document.getElementById("chat-send");
+      cs.style.backgroundColor = s.primary;
+      cs.style.color = s.primaryForeground;
+
+      renderCode(t);
+      renderGrids();
+    }
+
+    document.getElementById("tab-home").addEventListener("click", () => { state.view = "home"; render(); });
+    document.getElementById("tab-chat").addEventListener("click", () => { state.view = "chat"; render(); });
+    document.getElementById("contrast-btn").addEventListener("click", () => { state.strong = !state.strong; render(); });
+    document.getElementById("lang-toggle").addEventListener("click", () => { state.lang = state.lang === "zh" ? "en" : "zh"; render(); });
+
+    document.querySelectorAll(".copy-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.copy);
+        if (navigator.clipboard && target) {
+          navigator.clipboard.writeText(target.textContent).then(() => {
+            btn.textContent = I18N[state.lang].copied;
+            setTimeout(() => btn.textContent = I18N[state.lang].copy, 1200);
+          });
+        }
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>

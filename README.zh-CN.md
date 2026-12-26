@@ -6,6 +6,8 @@
 
 ![AGY Van Gogh Gallery — 10 套主题总览](docs/showcase.webp)
 
+**[在线交互预览站](https://polohu886.github.io/agy-vangogh-themes/)** · **[下载 `v1.0.0` 免 Git 安装包 (ZIP)](https://github.com/polohu886/agy-vangogh-themes/releases/latest/download/agy-vangogh-themes-v1.0.0.zip)** · **[版本发布页](https://github.com/polohu886/agy-vangogh-themes/releases)**
+
 ---
 
 ## 设计亮点
@@ -56,6 +58,8 @@ git clone https://github.com/polohu886/agy-vangogh-themes.git ~/.gemini/config/p
 git clone https://github.com/polohu886/agy-vangogh-themes.git "$env:USERPROFILE\.gemini\config\plugins\agy-vangogh-themes"
 ```
 
+**未安装 Git（ZIP 手动安装）：** 下载 [`agy-vangogh-themes-v1.0.0.zip`](https://github.com/polohu886/agy-vangogh-themes/releases/latest/download/agy-vangogh-themes-v1.0.0.zip)，解压到 `~/.gemini/config/plugins/`（Windows 为 `%USERPROFILE%\.gemini\config\plugins\`），确保 `plugin.json` 直接位于 `.../agy-vangogh-themes/plugin.json`。
+
 启用方式：
 1. 在 **Plugins → AGY Van Gogh Gallery** 中找到喜欢的主题卡片，点击 **Apply** 即可应用。
 2. 随时可在 **Settings → Appearance → Preset** 中切换其他画作或恢复 `Default`（深色模式显示 5 套夜景主题，浅色模式显示 5 套日间主题）。
@@ -66,3 +70,4 @@ git clone https://github.com/polohu886/agy-vangogh-themes.git "$env:USERPROFILE\
 
 - **插件配置、SVG 装饰与文档**：[MIT License](LICENSE)。
 - **梵高画作原图**：公有领域（Public Domain / CC0），源自 Wikimedia Commons 博物馆馆藏扫描。
+- **设计灵感致谢**：阅读列羽化遮罩与双轨布局思路受开源项目 [AGY Shachi Noir Themes](https://github.com/Blacstar7/agy-shachi-noir-themes)（MIT 协议）启发致谢；本项目所有梵高原画筛选裁切、10 套配色、9 阶羽化三色双轨星芒 SVG、徽标与展墙均独立制作。
